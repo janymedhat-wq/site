@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medhat - Creative Profile</title>
+    <!-- Importing a font similar to the one in the image -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* General body styles for a light, minimalist theme */
+        body {
+            font-family: 'Space Mono', monospace;
+            background-color: #f0f0f0;
+            color: #111;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden; /* To prevent scrollbars from the parallax effect */
+            transition: background-color 0.3s ease, color 0.3s ease;
+            
+            /* The new retro cursor effect */
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path fill="black" d="M3.243 0L32 15.654 18.064 18.361 14.53 32.091 3.243 0z"/></svg>') 10 10, auto;
+        }
+
+        /* Container for the main content to keep it centered and spaced */
+        .container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* --- Main Text Section --- */
+        .main-content {
+            padding: 0;
+            margin-top: -50px; /* Adjusting for a cleaner vertical alignment */
+            transition: transform 0.2s ease-out; /* For the parallax effect */
+        }
+
+        .main-content h1 {
+            font-size: clamp(3rem, 10vw, 7rem);
+            line-height: 1;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 5px;
+        }
+
+        /* New CSS for the name animation */
+        .medhat-name span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: letter-pop 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+        }
+        
+        /* Setting animation delays for each letter */
+        .medhat-name span:nth-child(1) { animation-delay: 0.1s; }
+        .medhat-name span:nth-child(2) { animation-delay: 0.2s; }
+        .medhat-name span:nth-child(3) { animation-delay: 0.3s; }
+        .medhat-name span:nth-child(4) { animation-delay: 0.4s; }
+        .medhat-name span:nth-child(5) { animation-delay: 0.5s; }
+        .medhat-name span:nth-child(6) { animation-delay: 0.6s; }
+
+        /* Keyframes for the name animation */
+        @keyframes letter-pop {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .main-content .text-block {
+            font-size: clamp(0.9rem, 2vw, 1.2rem);
+            text-transform: uppercase;
+            line-height: 1.5;
+            margin-top: 50px;
+        }
+
+        /* --- Book Reviews Section --- */
+        .book-reviews {
+            margin-top: 100px;
+            padding-top: 50px;
+            border-top: 1px solid #c0c0c0;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .book-reviews-title {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            padding: 25px;
+            text-decoration: none;
+            color: #111;
+            border-radius: 8px;
+            display: block;
+            position: relative; /* Needed for the pseudo-element positioning */
+            overflow: hidden;  /* Hides the expanding pseudo-element */
+            /* Made the transition slower and more pronounced */
+            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        box-shadow 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        color 0.8s ease-out 0.2s;
+            z-index: 1; /* Ensures the card content is above the pseudo-element */
+        }
+        
+        /* The new "amazing" hover effect using a pseudo-element */
+        .review-card::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: 0; /* Starts the circle from the right side */
+            width: 0;
+            height: 0;
+            background-color: #111;
+            border-radius: 50%; /* This is what gives it the curvy/circular effect */
+            transform: translateY(-50%); /* Centers the circle vertically */
+            /* Made the transition slower for a more graceful animation */
+            transition: width 0.8s ease 0.2s, height 0.8s ease 0.2s;
+            z-index: -1; /* Pushes the pseudo-element behind the card content */
+        }
+        
+        .review-card:hover::before {
+            width: 300%;  /* Expands the circle to cover the entire card */
+            height: 300%;
+        }
+
+        /* The other "amazing" hover effect: lift and shadow */
+        .review-card:hover {
+            /* Increased values for a more pronounced "pop out" effect */
+            transform: translateY(-15px) scale(1.04);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+            color: #f0f0f0; /* Changes text color to white on hover */
+        }
+
+        .review-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            text-transform: capitalize;
+            transition: color 0.8s ease 0.2s;
+        }
+
+        .review-card p {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: #555;
+            transition: color 0.8s ease 0.2s;
+        }
+
+        /* Changes text color on hover for h3 and p inside the card */
+        .review-card:hover h3,
+        .review-card:hover p {
+            color: #f0f0f0;
+        }
+
+        /* --- Footer Section --- */
+        footer {
+            margin-top: auto;
+            padding: 30px 50px;
+            border-top: 1px solid #c0c0c0;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        footer a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+        
+        /* Style for the SVG icon */
+        .icon-link svg {
+            width: 1.2em; /* Match icon size to font size */
+            height: 1.2em;
+            fill: #111; /* Match icon color to text color */
+            transition: fill 0.3s ease;
+        }
+        
+        .icon-link:hover svg {
+            fill: #888;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px;
+                text-align: center;
+                align-items: center;
+            }
+
+            .main-content {
+                padding: 0;
+            }
+            
+            .main-content .text-block {
+                margin-top: 30px;
+            }
+            
+            .book-reviews {
+                margin-top: 50px;
+            }
+
+            .book-reviews-title {
+                text-align: center;
+            }
+
+            footer {
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Main content area with large text blocks -->
+        <div class="main-content">
+            <!-- The name is now broken into individual spans for the animation -->
+            <h1 class="medhat-name">
+                <span>M</span><span>e</span><span>d</span><span>h</span><span>a</span><span>t</span>
+            </h1>
+            <p class="text-block">
+                A CREATIVE DEVELOPER WITH A FOCUS<br>
+                ON INTUITIVE INTERFACES AND MODERN<br>
+                DESIGN PRINCIPLES.
+            </p>
+            <p class="text-block">
+                I'M ALWAYS LEARNING, AND THAT STARTS<br>
+                WITH A GOOD BOOK.
+            </p>
+        </div>
+
+        <!-- Book Reviews Section -->
+        <section class="book-reviews">
+            <h2 class="book-reviews-title">Recent Reads</h2>
+            <div class="review-grid">
+                <!-- Book Review Card -->
+                <a href="#" class="review-card">
+                    <h3>The Hitchhiker's Guide to the Galaxy</h3>
+                    <p>A brilliantly absurd and witty journey through the cosmos. I love how Douglas Adams manages to be both hilarious and deeply philosophical. A must-read for any sci-fi fan.</p>
+                </a>
+                
+                <!-- Book Review Card -->
+                <a href="#" class="review-card">
+                    <h3>Dune</h3>
+                    <p>An epic of political intrigue, environmentalism, and human evolution on a desert planet. The world-building is unparalleled and the characters are complex. It's a challenging but rewarding read.</p>
+                </a>
+                
+                <!-- Book Review Card -->
+                <a href="#" class="review-card">
+                    <h3>The Martian</h3>
+                    <p>A thrilling and scientifically grounded survival story. Andy Weir's detailed approach to problem-solving and Mark Watney's humor make this an incredibly fun and engaging read.</p>
+                </a>
+                
+                <!-- Book Review Card -->
+                <a href="#" class="review-card">
+                    <h3>Sapiens: A Brief History of Humankind</h3>
+                    <p>A fascinating and thought-provoking exploration of human history from a truly unique perspective. Harari challenges conventional thinking and provides a sweeping overview of our species.</p>
+                </a>
+                
+                <!-- Book Review Card -->
+                <a href="#" class="review-card">
+                    <h3>The Name of the Wind</h3>
+                    <p>A beautifully written fantasy novel with rich world-building and a compelling protagonist. Patrick Rothfuss's prose is a delight, and the story draws you in from the very beginning.</p>
+                </a>
+                
+                <!-- Book Review Card -->
+                <a href="#" class="review-card">
+                    <h3>Project Hail Mary</h3>
+                    <p>An absolute page-turner! Andy Weir delivers another compelling story driven by science, humor, and a genuinely heartwarming friendship. I couldn't put this one down.</p>
+                </a>
+                
+                <!-- Book Review Card -->
+                <a href="#" class="review-card">
+                    <h3>The Lord of the Rings</h3>
+                    <p>A timeless classic of fantasy literature. Tolkien's world is rich and detailed, and the journey of the Fellowship is a masterclass in epic storytelling. A foundational text for the genre.</p>
+                </a>
+                
+                <!-- Book Review Card -->
+                <a href="#" class="review-card">
+                    <h3>1984</h3>
+                    <p>A timeless classic of fantasy literature. Tolkien's world is rich and detailed, and the journey of the Fellowship is a masterclass in epic storytelling. A foundational text for the genre.</p>
+                </a>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Footer Section -->
+    <footer>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+        <a href="#" class="icon-link">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                <path d="M480 32.1c0-11.8-9.4-21.4-21.4-21.4h-165.7c-11.8 0-21.4 9.6-21.4 21.4v447.8c0 11.8 9.6 21.4 21.4 21.4h165.7c11.8 0 21.4-9.6 21.4-21.4V32.1zM203 32.1c0-11.8-9.4-21.4-21.4-21.4H15.9c-11.8 0-21.4 9.6-21.4 21.4v447.8c0 11.8 9.6 21.4 21.4 21.4h165.7c11.8 0 21.4-9.6 21.4-21.4V32.1z"/>
+            </svg>
+        </a>
+    </footer>
+
+    <script>
+        // JavaScript for the parallax-like mouse movement effect
+        document.addEventListener('mousemove', (e) => {
+            const mainContent = document.querySelector('.main-content');
+
+            // Calculate the position relative to the center of the viewport
+            const x = (window.innerWidth / 2 - e.clientX) / 40;
+            const y = (window.innerHeight / 2 - e.clientY) / 40;
+
+            // Apply the transform for the parallax effect on the main content
+            mainContent.style.transform = `translate(${x}px, ${y}px)`;
+        });
+    </script>
+</body>
+</html>
